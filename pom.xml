@@ -8,16 +8,18 @@
 
     <groupId>com.cyclometh.bukkit.plugins.toughboats</groupId>
     <artifactId>Titanic</artifactId>
-    <version>1.11-1.0.0</version>
+    <version>2.0.0</version>
 
     <description>
         Prevents the sinking of boats by currents and waterfalls
     </description>
 
+    <url>https://github.com/VashaTS/Titanic</url>
+
     <licenses>
         <license>
             <name>MIT</name>
-            <url>http://opensource.org/licenses/MIT</url>
+            <url>https://opensource.org/licenses/MIT</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -34,33 +36,42 @@
             <email>roy.adrian.curtis+github@gmail.com</email>
             <url>https://github.com/RoyCurtis/</url>
         </developer>
+
+        <developer>
+            <name>VashaTS</name>
+            <url>https://github.com/VashaTS/</url>
+        </developer>
     </developers>
+
+    <scm>
+        <url>https://github.com/VashaTS/Titanic</url>
+        <connection>scm:git:https://github.com/VashaTS/Titanic.git</connection>
+        <developerConnection>scm:git:https://github.com/VashaTS/Titanic.git</developerConnection>
+    </scm>
 
     <!-- Project dependencies -->
 
     <repositories>
-        <!-- For Spigot + Bukkit API -->
         <repository>
-            <id>spigot-repo</id>
-            <url>https://hub.spigotmc.org/nexus/content/repositories/public/</url>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
     </repositories>
 
     <dependencies>
-        <!-- Spigot + Bukkit API -->
         <dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot-api</artifactId>
-            <version>1.11-R0.1-SNAPSHOT</version>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>26.3.build.257-stable</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
 
     <!-- Project settings -->
 
-    <!-- Enforce Unicode when compiling Java -->
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
     </properties>
 
     <build>
@@ -73,23 +84,20 @@
         </resources>
 
         <plugins>
-            <!-- Specifies minimum Java version and Unicode for compile and runtime -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.3</version>
+                <version>3.14.0</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <release>25</release>
                     <encoding>${project.build.sourceEncoding}</encoding>
                 </configuration>
             </plugin>
 
-            <!-- Ensure resource files are processed as Unicode -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>3.0.1</version>
+                <version>3.3.1</version>
                 <configuration>
                     <encoding>${project.build.sourceEncoding}</encoding>
                 </configuration>
