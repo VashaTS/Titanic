@@ -1,50 +1,66 @@
-Titanic is a Bukkit plugin for 1.9.4 and above. Its sole function is to try to fix [MC-91206][1]
-, a regression where boats are sunk by entering sloped water, currents and waterfalls.
+# Titanic
 
-This plugin is not perfect. Since 1.9, boat movement whilst riding is handled by the client. The
-plugin has to fight against the client's movements by setting velocity. It is too difficult to
-emulate pre-1.9 behavior.
+Titanic is a Paper/Bukkit plugin that tries to stop boats from sinking in sloped water, currents and waterfalls ([MC-91206][1]). This repository is a maintained fork of [Gamealition/Titanic][2], updated for modern Paper.
 
-Titanic used to be ToughBoats; a plugin originally coded by [Cyclometh][2]. Before 1.9,
-ToughBoats fixed a variety of boat problems. It lives on in the `legacy` branch.
+The plugin is not perfect. Since Minecraft 1.9, boat movement whilst riding is handled by the client. The plugin has to fight against the client's movements by setting velocity, so rides can still feel jerky, and it is too difficult to emulate pre-1.9 behavior.
+
+Titanic used to be ToughBoats, a plugin originally written by [Cyclometh][3]. Before 1.9, ToughBoats fixed a variety of boat problems. That code lives on in the upstream `legacy` branch.
 
 [1]: https://bugs.mojang.com/browse/MC-91206
-[2]: https://github.com/Cyclometh
+[2]: https://github.com/Gamealition/Titanic
+[3]: https://github.com/Cyclometh
+
+# Supported versions
+
+* **Paper 26.2 and 26.3**, and newer Paper builds as long as the Boat and fluid BlockData APIs stay compatible
+* Java 25 (the version Paper 26.x requires)
+* All boat types present in the running Minecraft version, including oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, bamboo rafts, their chest variants, and poplar boats on 26.3+
+
+The original Gamealition releases targeted Minecraft 1.9.4–1.11.
 
 # Links
 
-* [Downloads](https://github.com/Gamealition/Titanic/releases)
-* [BukkitDev](http://dev.bukkit.org/bukkit-plugins/titanic-boatfix/)
+* [Downloads](https://github.com/VashaTS/Titanic/releases)
+* [Original repository](https://github.com/Gamealition/Titanic)
+* [Original BukkitDev page](https://dev.bukkit.org/projects/titanic-boatfix)
 
 # Behavior
 
-Currently, Titanic is able to push boats upwards if they:
+Titanic is able to push boats upwards if they:
 
 * Spawn or otherwise end up underwater
 * Attempt to enter a current or slope
 * Float down a current or stream
 * Enter a waterfall
-* Start sinking because of partial exposure to waterfall
+* Start sinking because of partial exposure to a waterfall
 
 Titanic has trouble with:
 
-* Smooth rides; Titanic works by setting velocity on ridden boats. This interrupts momentum on the
-  client side, making movement jerky or unpredictable.
+* Smooth rides; Titanic works by setting velocity on ridden boats. This interrupts momentum on the client side, making movement jerky or unpredictable.
 * When entering a water ramp, it takes a while before a ridden boat jumps up to the surface
-* Keeping players attached; if a boat has been underwater too long, the client will force a 
-  dismount. This cannot be solved by cancelling `VehicleExitEvent` as there is no reliable way to
-  tell when a player is intentionally dismounting.
+* Keeping players attached; if a boat has been underwater too long, the client will force a dismount. This cannot be solved by cancelling `VehicleExitEvent` as there is no reliable way to tell when a player is intentionally dismounting.
 * Waterfalls/elevators; sometimes boats may shoot too far up too fast, or shoot through the water
-* Sometimes, riding on a boat that runs aground from current gets stuck in a rapid up and down
-  client-side movement
+* Sometimes, riding on a boat that runs aground from current gets stuck in a rapid up and down client-side movement
 
-# Building, debugging and debug logging
+The plugin has no commands or configuration. Drop the jar into the server `plugins` folder and restart. It runs on the server only; players do not need a client mod.
 
-For instructions and screenshots on how to. . .
+# Building
 
-* Compile this plugin from scratch
-* Build a JAR of this plugin
-* Debug this plugin on a server
-* Enable debug logging levels such as `FINE` and `FINER`
+You need **JDK 25** and **Maven 3.9+**.
 
-. . .[please follow the linked guide on this Google document.](https://docs.google.com/document/d/1TTDXG7IZ9M0D2-rzbILAWg1CKjynHK8fNGxbf3W4wBk/view)
+```bash
+git clone https://github.com/VashaTS/Titanic.git
+cd Titanic
+mvn -DskipTests package
+```
+
+The plugin jar is written to `target/Titanic-2.0.0.jar`.
+
+# Credits and license
+
+Titanic is released under the [MIT License](LICENSE).
+
+* Original ToughBoats / Titanic authors: [Cyclometh](https://github.com/Cyclometh) and [Roy Curtis](https://github.com/RoyCurtis) ([Gamealition](https://github.com/Gamealition/Titanic))
+* This maintained fork: [VashaTS](https://github.com/VashaTS/Titanic)
+
+Developer notes about the original unsinking algorithm are in [DEVNOTES.md](DEVNOTES.md).

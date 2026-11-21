@@ -1,6 +1,7 @@
 name:        ${project.artifactId}
 version:     ${project.version}
 description: ${project.description}
-authors:     [Cyclometh, RoyCurtis]
-website:     https://github.com/Gamealition/Titanic
+authors:     [Cyclometh, RoyCurtis, VashaTS]
+website:     https://github.com/VashaTS/Titanic
 main:        com.cyclometh.bukkit.plugins.toughboats.Titanic
+api-version: '26.2'

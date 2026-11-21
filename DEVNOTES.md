@@ -41,3 +41,11 @@ velocity all the time; it made the boat jumpy and travel very slow.
 So I had to write a slightly complicated algorithm, to handle various situations a ridden boat may 
 be in. It took a lot of trial and error; debug logging, breakpointing, live code changes, rowing
 back and forth and into waterfalls, etc.
+# Maintained fork notes - 2026
+
+The unsinking algorithm above is unchanged. The 2.0.0 update only replaces APIs that no longer exist or are deprecated on Paper 26.x:
+
+* Boats are no longer a single `EntityType.BOAT`. Detection uses `instanceof Boat`, which covers every wood type, chest boats and bamboo rafts.
+* `Block.getData()` was removed. Water and lava levels are read from `BlockData` `Levelled.getLevel()`, which uses the same 0-15 values the old data byte used for fluids.
+* `Entity.getPassenger()` is deprecated in favour of `getPassengers()`; the plugin still uses the primary (first) passenger as the controlling rider.
+* `event.getTo()` is cloned before the `+0.6` Y offset is applied, so the event location itself is not mutated. Empty boats that have run aground are still teleported to that offset position, as before.

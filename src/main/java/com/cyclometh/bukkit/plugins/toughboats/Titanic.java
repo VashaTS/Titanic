@@ -3,9 +3,10 @@ package com.cyclometh.bukkit.plugins.toughboats;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.Levelled;
 import org.bukkit.entity.Boat;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
@@ -13,9 +14,10 @@ import org.bukkit.event.vehicle.VehicleMoveEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
 
+import java.util.List;
 import java.util.logging.Logger;
 
-/** Core class of the Titanic plugin. Handles listener creation and reload command */
+/** Core class of the Titanic plugin. Handles listener registration and unsinking boats. */
 public class Titanic extends JavaPlugin implements Listener
 {
     static Logger LOGGER;
@@ -41,23 +43,22 @@ public class Titanic extends JavaPlugin implements Listener
     }
 
     @EventHandler
-    @SuppressWarnings("deprecation")
-    /** This has to use deprecated .getData methods, as Bukkit has no API for getting water level */
     public void onBoatMove(VehicleMoveEvent event)
     {
-        if (event.getVehicle().getType() != EntityType.BOAT)
+        // All modern boat variants (oak, spruce, chest boats, rafts, etc.) implement Boat
+        if (!(event.getVehicle() instanceof Boat boat))
             return;
 
-        Entity   rider = event.getVehicle().getPassenger();
-        Boat     boat  = (Boat) event.getVehicle();
-        Location locTo = event.getTo();
+        Entity   rider = primaryPassenger(boat);
+        Location locTo = event.getTo().clone();
         Vector   vel   = boat.getVelocity();
-        Block    under = locTo.getBlock();                // New object created
-        Block    block = locTo.add(0, 0.6, 0).getBlock(); // WARN: Mutates locTo; new object created
+        Block    under = locTo.getBlock();
+        // Clone was taken so this mutation does not affect the event; +0.6 matches original logic
+        Block    block = locTo.add(0, 0.6, 0).getBlock();
 
         // Handle empty boat. Non-player riders are considered "empty" as the server still handles
         // their velocity and position updates
-        if (rider == null || rider.getType() != EntityType.PLAYER)
+        if (!(rider instanceof Player))
         {
             // Deal with boats that sink into blocks after running aground
             if ( under.getType().isSolid() )
@@ -76,8 +77,8 @@ public class Titanic extends JavaPlugin implements Listener
 
         Location locFrom   = event.getFrom();
         Block    above     = block.getRelative(BlockFace.UP);
-        byte     blockData = block.getData();
-        byte     aboveData = above.getData();
+        int      blockData = fluidLevel(block);
+        int      aboveData = fluidLevel(above);
 
         // Using doubles instead of making a new vector; avoids generating garbage per tick
         double velX = locTo.getX() - locFrom.getX();
@@ -100,6 +101,9 @@ public class Titanic extends JavaPlugin implements Listener
          * * If boat's block has data between 8 and 15, then boat is inside waterfall
          *   * If above block has data between 0 and 7, then that is waterfall terminus
          *   * If above block has data between 8 and 15, then waterfall is continuing higher
+         *
+         * Fluid levels now come from BlockData Levelled, which uses the same 0-15 values
+         * that MaterialData / Block.getData() used for water in 1.8-1.12.
          */
 
         // Deal with underwater/sinking boat
@@ -132,5 +136,24 @@ public class Titanic extends JavaPlugin implements Listener
 
         // Apply velocity adjustment; interrupts client-side momentum with unpredictable results
         boat.setVelocity( vel.setY(velY) );
+    }
+
+    /** Primary (controlling) passenger, equivalent to the old {@code getPassenger()} call. */
+    private static Entity primaryPassenger(Boat boat)
+    {
+        List<Entity> passengers = boat.getPassengers();
+        return passengers.isEmpty() ? null : passengers.get(0);
+    }
+
+    /**
+     * Water/lava flow level, or 0 for non-levelled blocks such as air.
+     * Matches the old {@code Block.getData()} values used for fluids.
+     */
+    private static int fluidLevel(Block block)
+    {
+        if (block.getBlockData() instanceof Levelled levelled)
+            return levelled.getLevel();
+
+        return 0;
     }
 }
