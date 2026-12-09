@@ -49,3 +49,5 @@ The unsinking algorithm above is unchanged. The 2.0.0 update only replaces APIs 
 * `Block.getData()` was removed. Water and lava levels are read from `BlockData` `Levelled.getLevel()`, which uses the same 0-15 values the old data byte used for fluids.
 * `Entity.getPassenger()` is deprecated in favour of `getPassengers()`; the plugin still uses the primary (first) passenger as the controlling rider.
 * `event.getTo()` is cloned before the `+0.6` Y offset is applied, so the event location itself is not mutated. Empty boats that have run aground are still teleported to that offset position, as before.
+
+* 2.0.1 only rebuilds against the Paper 26.4 API (26.4.build.57-alpha); no source changes were needed. The same jar was verified on Paper 26.3 build 273 and Paper 26.4 build 57 with a real client riding a boat in a waterfall and a deep pool.
