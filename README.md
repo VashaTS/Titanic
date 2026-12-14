@@ -12,7 +12,7 @@ Titanic used to be ToughBoats, a plugin originally written by [Cyclometh][3]. Be
 
 # Supported versions
 
-* **Paper 26.2, 26.3 and 26.4** (26.4 tested on alpha build 57; one jar covers all three), and newer Paper builds as long as the Boat and fluid BlockData APIs stay compatible
+* **Paper 26.2, 26.3 and 26.4** (26.4 tested on alpha build 67; one jar covers all three), and newer Paper builds as long as the Boat and fluid BlockData APIs stay compatible
 * Java 25 (the version Paper 26.x requires)
 * All boat types present in the running Minecraft version, including oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, bamboo rafts, their chest variants, and poplar boats on 26.3+
 
